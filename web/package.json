@@ -1,0 +1,28 @@
+{
+  "name": "miglint-web",
+  "private": true,
+  "scripts": {
+    "build": "next build --webpack",
+    "start": "next start -H 127.0.0.1",
+    "dev": "next dev --webpack -H 127.0.0.1"
+  },
+  "dependencies": {
+    "diff": "8.0.3",
+    "next": "16.5.3",
+    "prismjs": "1.30.0",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-simple-code-editor": "0.14.1"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "16.5.3",
+    "@types/node": "22.15.30",
+    "@types/prismjs": "1.26.5",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "autoprefixer": "10.4.21",
+    "postcss": "8.5.6",
+    "tailwindcss": "3.4.17",
+    "typescript": "5.9.3"
+  }
+}

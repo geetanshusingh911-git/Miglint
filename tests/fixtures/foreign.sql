@@ -1,0 +1,1 @@
+ALTER TABLE orders ADD CONSTRAINT fk FOREIGN KEY(user_id) REFERENCES users(id);

@@ -1,0 +1,1 @@
+BEGIN; CREATE INDEX CONCURRENTLY ix ON orders(user_id); COMMIT;

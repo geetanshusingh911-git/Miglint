@@ -1,0 +1,1 @@
+BEGIN; CREATE TABLE t(id int); ROLLBACK; ALTER TABLE t ADD x int;

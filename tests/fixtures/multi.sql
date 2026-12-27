@@ -1,0 +1,1 @@
+ALTER TABLE orders ALTER user_id SET NOT NULL, DROP COLUMN x;

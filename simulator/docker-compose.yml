@@ -1,0 +1,21 @@
+name: miglint-lab
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: miglint
+      POSTGRES_PASSWORD: ${MIGLINT_PASSWORD:?Set MIGLINT_PASSWORD}
+      POSTGRES_DB: miglint_lab
+      SEED_ROWS: ${SEED_ROWS:-1000000}
+    ports: ["127.0.0.1:55440:5432"]
+    volumes:
+      - data:/var/lib/postgresql/data
+      - ./seed.sql:/docker-entrypoint-initdb.d/seed.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "PGPASSWORD=$$POSTGRES_PASSWORD psql -h 127.0.0.1 -U miglint -d miglint_lab -c 'select * from miglint_marker' >/dev/null"]
+      interval: 3s
+      timeout: 3s
+      retries: 40
+volumes:
+  data: {}
+
